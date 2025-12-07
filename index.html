@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUTHJEE Household Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>MUTHJEE Household Expense Tracker</h1>
+            <p class="login-subtitle">Please login to continue</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                <button type="submit" class="btn-primary btn-login">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="container" id="mainApp" style="display: none;">
+        <header>
+            <h1>MUTHJEE Household Expense Tracker</h1>
+            <p class="subtitle">Track and manage your household expenses</p>
+        </header>
+
+        <main>
+            <!-- Income/Expense Summary -->
+            <section class="summary-section">
+                <h2>Financial Summary</h2>
+                <div class="summary-cards">
+                    <div class="summary-card income-card">
+                        <div class="summary-label">Total Income</div>
+                        <div class="summary-value" id="totalIncome">₹0.00</div>
+                    </div>
+                    <div class="summary-card expense-card">
+                        <div class="summary-label">Total Expenses</div>
+                        <div class="summary-value" id="totalExpenses">₹0.00</div>
+                    </div>
+                    <div class="summary-card balance-card">
+                        <div class="summary-label">Balance</div>
+                        <div class="summary-value" id="balance">₹0.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Income Section -->
+            <section class="add-income-section">
+                <div class="income-section-header">
+                    <h2 id="incomeFormTitle">Add Income</h2>
+                    <button type="button" class="btn-clear-income" id="clearIncomeBtn">Clear Income</button>
+                </div>
+                <form id="incomeForm">
+                    <input type="hidden" id="editingIncomeId" value="">
+                    <div class="form-group">
+                        <label for="incomeSource">Income Source</label>
+                        <input type="text" id="incomeSource" name="incomeSource" placeholder="e.g., Salary, Business" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="incomeAmount">Amount</label>
+                        <input type="number" id="incomeAmount" name="incomeAmount" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="incomeDate">Date</label>
+                        <input type="date" id="incomeDate" name="incomeDate" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="incomeSubmitBtn">Add Income</button>
+                        <button type="button" class="btn-cancel" id="incomeCancelBtn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Add Expense Section -->
+            <section class="add-expense-section">
+                <h2 id="formTitle">Add New Expense</h2>
+                <form id="expenseForm">
+                    <input type="hidden" id="editingId" value="">
+                    <div class="form-group">
+                        <label for="expenseName">Expense Name</label>
+                        <input type="text" id="expenseName" name="expenseName" placeholder="e.g., Groceries" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount</label>
+                        <input type="number" id="expenseAmount" name="expenseAmount" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expenseCategory">Category</label>
+                        <select id="expenseCategory" name="expenseCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Food">Food</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input type="date" id="expenseDate" name="expenseDate" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">Add Expense</button>
+                        <button type="button" class="btn-cancel" id="cancelBtn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="expenses-section">
+                <div class="section-header">
+                    <h2>Expenses</h2>
+                    <div class="header-controls">
+                        <div class="month-selector">
+                            <label for="monthFilter">View Month:</label>
+                            <input type="month" id="monthFilter" name="monthFilter">
+                        </div>
+                        <div class="total-display">
+                            <span class="total-label">Total:</span>
+                            <span class="total-amount" id="totalAmount">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="expensesTable">
+                        <thead>
+                            <tr>
+                                <th>Expense</th>
+                                <th>Amount</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Added By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                            <!-- Expenses will be dynamically added here -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state">
+                        <p>No expenses added yet. Add your first expense above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <div class="user-info">
+            <span>Logged in as: <strong id="currentUser"></strong></span>
+            <button class="btn-logout" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <!-- Previous Month Balance Popup -->
+    <div id="balancePopup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <h3>Previous Month Balance</h3>
+            <div class="popup-balance-info">
+                <p class="popup-month" id="popupMonth"></p>
+                <div class="popup-balance-amount" id="popupBalance"></div>
+            </div>
+            <button type="button" class="btn-primary" id="closePopupBtn">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
